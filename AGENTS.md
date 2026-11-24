@@ -16,6 +16,23 @@ hand-styled. If you are an AI coding agent working in this repo or consuming it:
    structure, or motion. Its blacklist is binding.
 4. Components live in `packages/ui/src/components`. New variants are added to the
    component CSS classes in `tailwind.css` — not to inline styles in call sites.
+5. **Never hand a raw token color to a canvas.** `--rc-*` values compute to
+   `color(srgb …)` strings, and `color-mix(in oklab, …)` computes to `oklab(…)`. The DOM
+   renders both fine, but a canvas engine's own parser (zrender in ECharts, and anything
+   similar) understands neither — lines vanish on hover/emphasis or fall back to a
+   default. Any consumer passing a `--rc-*` value into a non-DOM API must convert to
+   plain `rgb()`/`rgba()` at the read boundary, covering **both** forms.
+
+## Canvas / non-DOM gotcha
+
+This has bitten more than once, so it is spelled out for anyone rendering chart code:
+
+- **Resolve `color-mix()` at runtime via a probe element whose computed style you read
+  back.** Attach that probe to `document.body`, **not** to a container a chart library
+  initialises into (`echarts.init()` wipes that element's children; a detached probe has
+  an *empty* computed color, so the mix silently resolves to nothing).
+- **The conversion must handle both `color(srgb …)` and `oklab(…)`** forms: a mix
+  resolves to the latter even though the source token is the former.
 
 ## Layout
 
