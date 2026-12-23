@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { ToastProvider } from "reka-ui";
-import { Button, Input, Badge, Select, Checkbox, Switch, Alert, Separator, Toast, Calendar, DatePicker, Popover } from "@reclaim/ui";
+import { Button, CardButton, Input, Badge, Select, Checkbox, Switch, Alert, Separator, Toast, Calendar, DatePicker, Popover } from "@reclaim/ui";
 import { state } from "../themes.js";
 import Section from "../components/Section.vue";
 import Swatches from "../components/Swatches.vue";
@@ -89,6 +89,12 @@ const geometryNote = computed(() => {
           <Button variant="outline">Outline neutral</Button>
         </div>
         <p class="text-xs text-ink-faint">Tab through the row: focus rings use <code class="font-mono">--rc-ring-soft</code>, never browser defaults.</p>
+      </div>
+      <div class="grid gap-3 max-w-2xl">
+        <CardButton>Default card button</CardButton>
+        <CardButton selected>Selected card button</CardButton>
+        <CardButton :loading="true">Loading card button</CardButton>
+        <CardButton :disabled="true">Disabled card button</CardButton>
       </div>
     </Section>
 

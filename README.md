@@ -24,7 +24,7 @@ packages/registry/dist/            ← static registry: 3 bases, N style twins, 
   lightness curve (you tune hue + chroma, legibility is structural), a
   semantic layer (`--rc-canvas/surface/line/ink/brand/...`), and a contrast
   validator that runs on every save.
-- **`packages/ui`** — Vue 3 components (`Button`, `Input`, `Select`, `Card`,
+- **`packages/ui`** — Vue 3 components (`Button`, `CardButton`, `Input`, `Select`, `Card`,
   `Badge`, `Table`). They reference only semantic vars + `--rc-a-*` accent
   slots, so the same component source renders every client theme.
 - **`apps/showcase`** — the theme studio (below). Gallery of specimens &

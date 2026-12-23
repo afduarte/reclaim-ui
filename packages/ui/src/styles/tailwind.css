@@ -202,6 +202,30 @@
 .rc-card--interactive:hover { border-color: var(--rc-line-strong); }
 .rc-card--interactive:focus-visible { outline: 2px solid var(--rc-ring-soft); outline-offset: 2px; }
 
+.rc-card-button {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--rc-space) * 3);
+  width: 100%;
+  min-height: calc(var(--rc-control-h) * 4);
+  padding: calc(var(--rc-space) * 5);
+  border: 1px solid var(--rc-line);
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-surface);
+  color: var(--rc-ink);
+  font-family: var(--rc-font-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background calc(120ms * var(--rc-motion, 1)) ease, border-color calc(120ms * var(--rc-motion, 1)) ease, color calc(120ms * var(--rc-motion, 1)) ease, transform calc(80ms * var(--rc-motion, 1)) ease;
+}
+.rc-card-button:hover:not(:disabled) { background: var(--rc-surface-2); border-color: var(--rc-line-strong); }
+.rc-card-button:focus-visible { outline: 2px solid var(--rc-ring-soft); outline-offset: 2px; }
+.rc-card-button:active { transform: translateY(1px); }
+.rc-card-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.rc-card-button--selected { border-color: var(--rc-brand-border); box-shadow: inset 3px 0 0 var(--rc-brand); }
+.rc-card-button--selected:hover:not(:disabled) { border-color: var(--rc-brand-border); }
+.rc-card-button__content { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: calc(var(--rc-space) * 2); }
+
 .rc-badge {
   display: inline-flex;
   align-items: center;

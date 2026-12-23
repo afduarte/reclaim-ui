@@ -122,16 +122,16 @@ const baseItems = themes.flatMap((t) => {
     // we ship our own complete css/@theme — suppress shadcn's default style index
     extends: "none",
     dependencies: ["vue", ...fontDeps],
-    cssVars: {
-      theme: themeBridge ?? {},
-      light: strip(vars[":root"], "color-scheme"),
-      dark: strip(vars[".dark"], "color-scheme"),
-    },
+    // shadcn-vue's cssVars updater rewrites every custom property into its
+    // Tailwind theme bridge. Reclaim's --rc-* variables are already complete
+    // CSS variables, so ship their generated blocks as CSS and reserve
+    // cssVars.theme for the small Tailwind semantic bridge above.
+    cssVars: { theme: themeBridge ?? {} },
     css: {
       ...fontCssBlock,
       ...bridgeForCss,
-      ":root": { "color-scheme": "light" },
-      ".dark": { "color-scheme": "dark" },
+      ":root": { ...strip(vars[":root"], "color-scheme"), "color-scheme": "light" },
+      ".dark": { ...strip(vars[".dark"], "color-scheme"), "color-scheme": "dark" },
     },
     // design rules ride along in `docs` — surfaced by registry search + MCP
     ...(existsSync(rulesPath) ? { docs: readFileSync(rulesPath, "utf8") } : {}),
@@ -156,7 +156,7 @@ const baseItems = themes.flatMap((t) => {
 // ---------------------------------------------------------------------------
 // Components — official-style paths; content inlined in /r/<name>.json
 // ---------------------------------------------------------------------------
-const COMPONENTS = ["Button", "Input", "Select", "Slider", "ColorPicker", "Card", "Badge", "Table", "Checkbox", "Switch", "Alert", "Separator", "Calendar", "Popover", "DatePicker"];
+const COMPONENTS = ["Button", "Input", "Select", "Slider", "ColorPicker", "Card", "CardButton", "Badge", "Table", "Checkbox", "Switch", "Alert", "Separator", "Calendar", "Popover", "DatePicker"];
 // reka-ui-backed primitives need the primitive library installed in the consumer.
 // Calendar + DatePicker also touch @internationalized/date directly (Date <->
 // CalendarDate conversion at the wrapper boundary), so it ships as an explicit

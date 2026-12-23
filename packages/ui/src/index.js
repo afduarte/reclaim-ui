@@ -4,6 +4,7 @@ export { default as Select } from "./components/Select.vue";
 export { default as Slider } from "./components/Slider.vue";
 export { default as ColorPicker } from "./components/ColorPicker.vue";
 export { default as Card } from "./components/Card.vue";
+export { default as CardButton } from "./components/CardButton.vue";
 export { default as Badge } from "./components/Badge.vue";
 export { default as Table } from "./components/Table.vue";
 export { default as Checkbox } from "./components/Checkbox.vue";
