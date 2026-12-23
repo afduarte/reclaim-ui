@@ -468,6 +468,24 @@
 
 .rc-popover { z-index: 50; background: var(--rc-surface); border: 1px solid var(--rc-line); border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow-2); padding: calc(var(--rc-space) * 3); outline: none; }
 
+/* ---- dialog / progress ---- */
+
+.rc-dialog-overlay { position: fixed; inset: 0; z-index: 50; background: color-mix(in oklab, var(--rc-shadow-ink) 45%, transparent); }
+.rc-dialog { position: fixed; z-index: 50; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(92vw, calc(var(--rc-control-h) * 14)); max-height: 85vh; overflow: auto; display: flex; flex-direction: column; gap: calc(var(--rc-space) * 3); padding: calc(var(--rc-space) * 5); background: var(--rc-surface); border: 1px solid var(--rc-line); border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow-3); }
+.rc-dialog__title { font-family: var(--rc-font-display); font-size: var(--rc-text-lg); font-weight: var(--rc-weight-heading, 600); letter-spacing: var(--rc-tracking-heading); line-height: var(--rc-leading-heading); color: var(--rc-ink); }
+.rc-dialog__desc { font-size: var(--rc-text-sm); color: var(--rc-ink-muted); }
+.rc-dialog__actions { display: flex; justify-content: flex-end; gap: calc(var(--rc-space) * 2); }
+.rc-dialog__close { position: absolute; top: calc(var(--rc-space) * 2); right: calc(var(--rc-space) * 2); width: 1.375rem; height: 1.375rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--rc-radius-sm); border: 1px solid var(--rc-line); background: transparent; color: var(--rc-ink-muted); cursor: pointer; transition: background calc(120ms * var(--rc-motion, 1)) ease, color calc(120ms * var(--rc-motion, 1)) ease; }
+.rc-dialog__close:hover { background: var(--rc-surface-2); color: var(--rc-ink); }
+.rc-dialog__close:focus-visible { outline: 2px solid var(--rc-ring-soft); outline-offset: 2px; }
+
+.rc-progress-wrap { display: flex; flex-direction: column; }
+.rc-progress { position: relative; width: 100%; height: calc(var(--rc-space) * 2); overflow: hidden; border-radius: 999px; background: var(--rc-surface-2); border: 1px solid var(--rc-line); }
+.rc-progress__indicator { width: 100%; height: 100%; background: var(--rc-a-solid, var(--rc-brand-solid)); transition: transform calc(120ms * var(--rc-motion, 1)) ease; }
+.rc-progress__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: calc(var(--rc-space) * 1); }
+.rc-progress__name { font-size: var(--rc-text-xs); color: var(--rc-ink-muted); }
+.rc-progress__value { font-family: var(--rc-font-mono); font-size: var(--rc-text-xs); color: var(--rc-ink); font-variant-numeric: tabular-nums; }
+
 .rc-datepicker__trigger { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--rc-space) * 2); text-align: left; cursor: pointer; }
 .rc-datepicker__placeholder { color: var(--rc-ink-faint); }
 .rc-datepicker__icon { flex: none; color: var(--rc-ink-muted); }

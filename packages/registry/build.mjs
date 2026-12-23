@@ -156,12 +156,16 @@ const baseItems = themes.flatMap((t) => {
 // ---------------------------------------------------------------------------
 // Components — official-style paths; content inlined in /r/<name>.json
 // ---------------------------------------------------------------------------
+<<<<<<< Updated upstream
 const COMPONENTS = ["Button", "Input", "Select", "Slider", "ColorPicker", "Card", "CardButton", "Badge", "Table", "Checkbox", "Switch", "Alert", "Separator", "Calendar", "Popover", "DatePicker"];
+=======
+const COMPONENTS = ["Button", "Input", "Select", "Slider", "ColorPicker", "Card", "Badge", "Table", "Checkbox", "Switch", "Alert", "Separator", "Calendar", "Popover", "DatePicker", "Dialog", "Progress"];
+>>>>>>> Stashed changes
 // reka-ui-backed primitives need the primitive library installed in the consumer.
 // Calendar + DatePicker also touch @internationalized/date directly (Date <->
 // CalendarDate conversion at the wrapper boundary), so it ships as an explicit
 // dependency rather than leaning on hoisting.
-const REKA_COMPONENTS = new Set(["Checkbox", "Switch", "Separator", "Calendar", "Popover", "DatePicker"]);
+const REKA_COMPONENTS = new Set(["Checkbox", "Switch", "Separator", "Calendar", "Popover", "DatePicker", "Dialog", "Progress"]);
 const EXTRA_DEPS = { Calendar: ["@internationalized/date"], DatePicker: ["@internationalized/date"] };
 const componentItems = COMPONENTS.map((name) => {
   const rel = `registry/reclaim/${name.toLowerCase()}/${name}.vue`;

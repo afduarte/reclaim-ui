@@ -16,5 +16,7 @@ export { default as Popover } from "./components/Popover.vue";
 export { default as DatePicker } from "./components/DatePicker.vue";
 export { default as Toast } from "./components/Toast.vue";
 export { default as Toaster } from "./components/Toaster.vue";
+export { default as Dialog } from "./components/Dialog.vue";
+export { default as Progress } from "./components/Progress.vue";
 export { toast, toasts } from "./toast.js";
 export { cn } from "./cn.js";
